@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b4f8a"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Geoportal Medidores EEQ</title><link rel="stylesheet" href="lib/leaflet.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header id="top"><div class="brand"><b>Geoportal Medidores</b><small>EEQ · funciona sin internet</small></div><div id="offChip" class="chip" hidden>Sin internet</div></header>
+<nav class="tabs"><button data-tab="buscar" class="on">Buscar</button><button data-tab="alertas">Alertas</button><button data-tab="datos">Datos</button></nav>
+<main>
+ <section id="tBuscar">
+  <div class="card">
+   <div class="fRow"><label class="small">Buscar por<select id="modo"><option value="auto">Automático (cuenta, medidor o CUEN)</option><option value="m">Medidor</option><option value="c">Cuenta contrato</option><option value="u">CUEN</option></select></label></div>
+   <div class="qRow"><input id="q" type="search" inputmode="numeric" placeholder="Medidor, cuenta contrato o CUEN" autocomplete="off"><button id="btnBuscar" class="btn primary">Buscar</button></div>
+   <div id="sinBase" class="warn" hidden>Todavía no hay base cargada. Ve a la pestaña <b>Datos</b> y carga el archivo.</div>
+  </div>
+  <div id="lista"></div>
+  <div id="res"></div>
+ </section>
+ <section id="tAlertas" hidden>
+  <div class="card">
+   <p class="small muted">Medidores cuya coordenada del catastro está lejos de la del geoportal.</p>
+   <div class="fRow"><label class="small">Distancia mínima (m)<input id="umbral" type="number" min="50" step="10" value="100"></label><label class="small">Filtrar MRU o parroquia<input id="fAl" type="search" placeholder="Ej: 1401 o CUMBAYÁ"></label></div>
+   <div id="alInfo" class="small"></div>
+   <div class="fRow"><button id="btnAl" class="btn primary">Ver lista</button><button id="btnAlCsv" class="btn">Descargar CSV</button></div>
+  </div>
+  <div id="alLista"></div>
+ </section>
+ <section id="tDatos" hidden>
+  <div class="card"><b>Base de medidores</b><div id="baseInfo" class="small muted"></div>
+   <label class="small">Cargar archivo de la base (.csv o .csv.gz)<input id="fBase" type="file" accept=".csv,.gz,.txt"></label>
+   <div id="prog" class="small"></div>
+   <p class="small muted">Se carga una sola vez y queda guardada en el teléfono. Los datos no se suben a ningún sitio.</p>
+   <button id="btnBorrar" class="btn small">Borrar la base guardada</button>
+  </div>
+  <div class="card"><b>Sin internet</b><div id="offInfo" class="small"></div><button id="btnInstall" class="btn" hidden>Instalar app en el teléfono</button></div>
+ </section>
+</main>
+<div id="dlg" class="dlg" hidden><div class="dlgBox"><div id="dlgBody"></div><button id="dlgOk" class="btn primary">Cerrar</button></div></div>
+<script src="lib/leaflet.js"></script><script src="app.js"></script>
+</body></html>
